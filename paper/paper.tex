@@ -1,0 +1,343 @@
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{tikz}
+\usepackage[edges]{forest}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{../figures/}}
+
+% Numbers and small tables generated from the analysis pipeline.
+\input{tables/summary_macros.tex}
+
+\title{Crowns and Ballots:\\ How Governing Systems Relate to Democracy, Freedom, and Quality of Life}
+\author{Muja Kayadan\\ \texttt{mujakayadan@outlook.com}}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+People often ask a simple question. Are monarchies less free than republics?
+This study tests that question with data on \nCountries{} countries. We sort each
+country into a tree of governing systems, from absolute monarchies to one-party
+states. We then line those systems up against the Democracy Index, Freedom House
+scores, the Human Development Index, the World Happiness Report, life expectancy,
+and income. The headline finding is that the monarchy versus republic split is the
+wrong place to look. Constitutional monarchies sit at the top of the freedom
+rankings, next to parliamentary republics. Absolute monarchies sit near the bottom,
+next to one-party states. Once we account for national income, the monarchy label
+carries almost no weight in explaining democracy. What matters is how power is
+organised and how rich a country is.
+\end{abstract}
+
+\clearpage
+\listoffigures
+\listoftables
+\clearpage
+
+\section{Introduction}
+The words monarchy and democracy sound like opposites. A monarch inherits power. A
+democracy hands power out through elections. So it is tempting to assume that a
+country with a king or queen must be less free than a country with a president.
+
+The real picture is more interesting. The United Kingdom, Sweden, and Japan all
+have monarchs, and all are strong democracies. Saudi Arabia and Oman also have
+monarchs, and they are among the least free countries in the world. The label
+monarchy hides two very different things.
+
+This paper takes the question seriously and answers it with numbers. We classify
+\nCountries{} countries into a detailed tree of governing systems. We then ask how
+each system scores on measures of democracy, freedom, and quality of life. We use
+plain statistics and a few machine learning tools to separate real patterns from
+noise. The goal is to see what truly tracks freedom and human wellbeing.
+
+\section{A tree of governing systems}
+A binary split into monarchy and republic throws away too much. A constitutional
+monarch who only cuts ribbons is nothing like a king who runs the cabinet. A
+president chosen in a fair vote is nothing like a leader of a one-party state. So we
+use a tree. The first level separates monarchies, republics, and a small group of
+other systems. The lower levels capture how executive power actually works.
+Figure~\ref{fig:tree} shows the full typology.
+
+\begin{figure}[H]
+\centering
+\begin{forest}
+for tree={
+  draw, rounded corners, align=center, font=\small,
+  edge={-},
+  l sep=10pt, s sep=8pt,
+  grow=south,
+  parent anchor=south, child anchor=north,
+}
+[Governing system, fill=gray!12
+  [Monarchy, fill=violet!12
+    [Absolute, fill=violet!8]
+    [Constitutional, fill=violet!8
+      [Ceremonial, fill=violet!5]
+      [Semi-\\constitutional, fill=violet!5]
+    ]
+  ]
+  [Republic, fill=blue!12
+    [Presidential, fill=blue!8]
+    [Semi-\\presidential, fill=blue!8]
+    [Parliamentary, fill=blue!8]
+    [One-party, fill=blue!8]
+  ]
+  [Other, fill=gray!18
+    [Theocracy, fill=gray!10]
+    [Provisional, fill=gray!10]
+  ]
+]
+\end{forest}
+\caption{The regime typology used in this study. Monarchies are split by how much
+real power the monarch holds. Republics are split by how executive power is formed.}
+\label{fig:tree}
+\end{figure}
+
+A monarchy is absolute when the monarch holds real governing power and faces no
+elected check. It is constitutional when a constitution limits that power. Within
+constitutional monarchies we separate the ceremonial cases, where the monarch is a
+figurehead, from the semi-constitutional cases, where the monarch still shapes
+policy. Republics split into presidential, semi-presidential, and parliamentary
+forms, plus one-party states that hold the name republic but allow no real
+competition. The other group holds theocracies and provisional or military
+governments. In our data set \nMonarchies{} of the \nCountries{} countries are
+monarchies of some kind.
+
+\section{Data}
+We combine six public sources. Each country is matched across sources by its ISO
+three letter code. Table~\ref{tab:sources} lists what we use.
+
+\begin{table}[H]
+\centering
+\caption{Data sources.}
+\label{tab:sources}
+\begin{tabular}{lll}
+\toprule
+Measure & Source & Scale \\
+\midrule
+Democracy Index & Economist Intelligence Unit \cite{eiu2024} & 0 to 10 \\
+Freedom score & Freedom House \cite{freedomhouse2024} & 0 to 100 \\
+Human Development Index & UNDP \cite{undp2024} & 0 to 1 \\
+Happiness ladder & World Happiness Report \cite{whr2024} & about 1.5 to 7.8 \\
+GDP per capita (PPP) & World Bank \cite{worldbank} & current international \$ \\
+Life expectancy & World Bank \cite{worldbank} & years \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The Democracy Index covers \nDemocracyIndex{} of our countries. The other measures
+cover most of the rest. Economic and health figures come straight from the World
+Bank application programming interface, which keeps the pipeline easy to repeat.
+
+\section{Methods}
+We work in three steps.
+
+First we describe. For each governing system we report the number of countries and
+the average score on every measure.
+
+Second we test. The groups are uneven in size, and the scores are not neatly bell
+shaped, so we use the Kruskal-Wallis test to check whether the groups differ at all.
+We then run an ordinary least squares regression that explains the Democracy Index
+with the governing family and with national income. Income enters as the base ten
+logarithm of GDP per capita, because the link between wealth and democracy is closer
+to flat in log terms \cite{lipset1959}.
+
+Third we look for structure with machine learning. We standardise the six measures
+and run principal component analysis to see how the measures relate. We run a
+k-means clustering to see whether governing families form natural clusters in this
+space. Finally we train a random forest, both to predict the governing family from
+quality of life measures and to predict the Democracy Index from social and economic
+measures. The random forest gives us a ranking of which inputs matter most.
+
+\section{Results}
+
+\subsection{Monarchies are not one thing}
+Table~\ref{tab:family} shows the averages by family. As a single group, monarchies
+score \meanDemMonarchy{} on the Democracy Index, a little above republics at
+\meanDemRepublic{}. The other systems trail far behind at \meanDemOther{}. Taken at
+face value this would suggest that monarchies are slightly more democratic. That
+reading is a trap.
+
+\begin{table}[H]
+\centering
+\caption{Average scores by governing family.}
+\label{tab:family}
+\input{tables/descriptives_family.tex}
+\end{table}
+
+The trap becomes clear once we split the monarchies. Constitutional monarchies
+average \meanDemConstitutional{} on the Democracy Index. Absolute monarchies average
+\meanDemAbsolute{}. That is a gap of more than four points on a ten point scale,
+inside the same family. The monarchy average only looked high because most
+monarchies in the world are constitutional.
+
+\subsection{The detailed ranking}
+Table~\ref{tab:leaf} ranks every leaf of the tree by its Democracy Index.
+The order is telling. Constitutional monarchies lead, then parliamentary republics,
+then semi-presidential and presidential republics. Absolute monarchies, one-party
+states, theocracies, and provisional governments fill the bottom. Figure~\ref{fig:leaf}
+shows the same picture with the spread of each group.
+
+\begin{table}[H]
+\centering
+\caption{Regime types ranked by average Democracy Index.}
+\label{tab:leaf}
+\input{tables/descriptives_leaf.tex}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{democracy_by_leaf.pdf}
+\caption{Democracy Index by detailed regime type. Each dot is a country. Colour marks
+the family. Constitutional monarchies and parliamentary republics share the top.}
+\label{fig:leaf}
+\end{figure}
+
+One detail stands out. Absolute monarchies score low on democracy and freedom, yet
+they post a high Human Development Index. The reason is oil. The Gulf monarchies are
+rich and well serviced, but they are not free. Wealth and political freedom can move
+apart.
+
+\subsection{Group differences are real}
+The Kruskal-Wallis test confirms that the families differ on every measure, with
+very small p-values throughout (Table~\ref{tab:kruskal}). The differences are not a
+fluke of sampling.
+
+\begin{table}[H]
+\centering
+\caption{Kruskal-Wallis tests across the three families.}
+\label{tab:kruskal}
+\input{tables/kruskal_family.tex}
+\end{table}
+
+\subsection{Wealth explains more than the crown}
+The regression makes the central point. Table~\ref{tab:ols} reports a model for the
+Democracy Index. With the governing family alone the model explains an
+\olsRtwoFamily{} share of the variation. Adding national income lifts that to
+\olsRtwoFamilyGdp{}. More striking is the monarchy coefficient. Once income is in the
+model, being a monarchy rather than a republic moves the Democracy Index by almost
+nothing, and the effect is not statistically significant. The other systems still
+sit far below republics, and richer countries score clearly higher.
+
+\begin{table}[H]
+\centering
+\caption{Regression for the Democracy Index. Republic is the reference group.}
+\label{tab:ols}
+\input{tables/ols_coefficients.tex}
+\end{table}
+
+So the monarchy versus republic question is close to a red herring. What separates
+free countries from unfree ones is whether power is open to real competition, and how
+wealthy the country is.
+
+\subsection{Everything good travels together}
+The measures of democracy, freedom, and quality of life are tightly linked.
+Figure~\ref{fig:corr} shows strong positive correlations across the board. Countries
+that score well on one tend to score well on the others.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{correlation_heatmap.pdf}
+\caption{Spearman correlations among the six measures. Every pair is positively
+related, so the scale runs from about 0.5 to 1. Brighter colours mark stronger links.}
+\label{fig:corr}
+\end{figure}
+
+Principal component analysis tells the same story in one number. The first component
+alone captures \pcaVarOne{} percent of the variation, and the second adds
+\pcaVarTwo{} percent. In plain terms there is one main axis that runs from free and
+developed to unfree and less developed. Figure~\ref{fig:pca} places each country on
+that map and colours it by family. Wealth and income are also linked to democracy, as
+shown in Figure~\ref{fig:gdp}.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{pca_scatter.pdf}
+\caption{Countries in a two dimensional freedom and quality space. The left panel
+places each country by its scores, coloured by family. The families overlap heavily,
+which is why they do not form separate clusters. The right panel shows how each
+measure points. Democracy and freedom load on the vertical axis, while wealth, health,
+and development load on the horizontal axis.}
+\label{fig:pca}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{gdp_vs_democracy.pdf}
+\caption{Wealth and democracy. Richer countries tend to score higher, and the
+families are mixed across the range.}
+\label{fig:gdp}
+\end{figure}
+
+\subsection{Can a machine tell the family from quality of life?}
+Not very well. The k-means clustering does not line up with the governing families.
+The agreement score against family labels is only \kmeansAri{}, where zero means no
+agreement. Constitutional monarchies and strong republics live in the same region of
+the map, so no clustering can pull them apart.
+
+A random forest does a little better when asked to guess the family from quality of
+life measures, with about \rfFamilyAcc{} accuracy. Most of that skill comes from
+spotting the unfree systems, not from telling constitutional monarchies apart from
+free republics. When we instead predict the Democracy Index from social and economic
+measures, the random forest reaches a cross-validated R squared of
+\rfDemocracyRtwo{}. Quality of life carries real signal about democracy, but it does
+not pin it down on its own. Figure~\ref{fig:quality} shows the average quality of life
+by family.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{quality_bars.pdf}
+\caption{Average quality of life by family. Monarchies and republics are close, while
+the other systems trail.}
+\label{fig:quality}
+\end{figure}
+
+\section{Discussion}
+Three lessons come out of the data.
+
+The first lesson is that form matters more than crown. A constitution that limits the
+ruler and a real contest for power are what mark a free country. A ceremonial monarch
+does not stand in the way of that. An absolute monarch does. The same logic explains
+why one-party states score so low even though they call themselves republics
+\cite{linz2000}.
+
+The second lesson is that wealth does heavy lifting. Richer countries tend to be more
+democratic, which fits a long line of work on modernization \cite{lipset1959,acemoglu2012}.
+Income does not erase the role of institutions, but it explains a large slice of the
+gap on its own.
+
+The third lesson is that wealth and freedom can split apart. The absolute monarchies
+of the Gulf are the clearest case. They buy strong human development with oil money,
+yet they keep tight control of political life \cite{menaldo2012}. High scores on
+health and income do not promise high scores on freedom.
+
+\section{Limitations}
+This is a snapshot, not a film. We use recent values, so we cannot speak to change
+over time. Our classification is a judgment call at the edges, since a few countries
+sit between categories or are in the middle of a transition. The indices we use carry
+their own assumptions, and they can disagree at the margins. Finally, correlation is
+not cause. A finding that wealth tracks democracy does not settle which one drives the
+other.
+
+\section{Conclusion}
+The question of monarchy against democracy turns out to be the wrong question. The
+data does not split the world into free republics and unfree monarchies. It splits the
+world into systems that open power to contest and systems that close it, and it shows
+that money matters too. Constitutional monarchies sit with free republics at the top.
+Absolute monarchies sit with one-party states at the bottom. The crown is not the
+point. The rules around it are.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\end{document}

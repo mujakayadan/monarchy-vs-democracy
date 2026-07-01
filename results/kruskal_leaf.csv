@@ -1,0 +1,7 @@
+metric,groups,H,p_value,significant_05
+democracy_index,8,79.1,2.10159418671944e-14,True
+fh_total,8,79.85,1.4777911196553803e-14,True
+hdi,8,53.511,2.9384835600507187e-09,True
+happiness_score,8,28.608,0.00017052114687128998,True
+life_expectancy,8,49.485,1.8226957996376487e-08,True
+gdp_per_capita_ppp,8,48.864,2.4125614487727507e-08,True

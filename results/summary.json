@@ -1,0 +1,39 @@
+{
+  "n_countries": 200,
+  "n_with_democracy_index": 166,
+  "n_monarchies": 45,
+  "family_counts": {
+    "Republic": 141,
+    "Monarchy": 45,
+    "Other": 14
+  },
+  "leaf_counts": {
+    "PRES": 66,
+    "PARL": 49,
+    "CMC": 31,
+    "SEMI": 19,
+    "PROV": 13,
+    "SCM": 7,
+    "ABS": 7,
+    "ONE": 7,
+    "THEO": 1
+  },
+  "mean_democracy_by_family": {
+    "Monarchy": 6.225,
+    "Other": 1.926,
+    "Republic": 5.305
+  },
+  "mean_democracy_by_monarchy_type": {
+    "Absolute": 2.794,
+    "Constitutional": 6.97
+  },
+  "ols_r2_family_only": "0.192",
+  "ols_r2_family_plus_gdp": "0.438",
+  "pca_explained_variance": [
+    0.767,
+    0.154
+  ],
+  "kmeans_ari_vs_family": 0.014,
+  "rf_family_cv_accuracy": 0.759,
+  "rf_democracy_cv_r2": 0.282
+}

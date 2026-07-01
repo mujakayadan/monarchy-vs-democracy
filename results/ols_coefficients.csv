@@ -1,0 +1,5 @@
+term,coef,std_err,p_value
+Intercept,-5.445,1.303,4.79120936228392e-05
+C(family)[T.Monarchy],-0.032,0.399,0.9355977363713668
+C(family)[T.Other],-2.037,0.541,0.00023680183548854288
+log_gdp_per_capita,2.561,0.307,3.2832366822287057e-14

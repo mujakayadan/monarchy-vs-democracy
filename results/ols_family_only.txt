@@ -1,0 +1,26 @@
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:        democracy_index   R-squared:                       0.192
+Model:                            OLS   Adj. R-squared:                  0.182
+Method:                 Least Squares   F-statistic:                     19.02
+Date:                Tue, 30 Jun 2026   Prob (F-statistic):           3.88e-08
+Time:                        15:04:04   Log-Likelihood:                -357.15
+No. Observations:                 163   AIC:                             720.3
+Df Residuals:                     160   BIC:                             729.6
+Df Model:                           2                                         
+Covariance Type:            nonrobust                                         
+=========================================================================================
+                            coef    std err          t      P>|t|      [0.025      0.975]
+-----------------------------------------------------------------------------------------
+Intercept                 5.3336      0.199     26.854      0.000       4.941       5.726
+C(family)[T.Monarchy]     0.8911      0.458      1.945      0.054      -0.014       1.796
+C(family)[T.Other]       -3.4071      0.617     -5.524      0.000      -4.625      -2.189
+==============================================================================
+Omnibus:                       31.956   Durbin-Watson:                   1.818
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):                7.961
+Skew:                          -0.154   Prob(JB):                       0.0187
+Kurtosis:                       1.962   Cond. No.                         3.75
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.

@@ -1,0 +1,142 @@
+iso3,country,family,leaf,cluster
+AFG,Afghanistan,Other,PROV,2
+ALB,Albania,Republic,PARL,1
+DZA,Algeria,Republic,SEMI,1
+ARG,Argentina,Republic,PRES,0
+ARM,Armenia,Republic,PARL,1
+AUS,Australia,Monarchy,CMC,0
+AUT,Austria,Republic,PARL,0
+AZE,Azerbaijan,Republic,PRES,1
+BHR,Bahrain,Monarchy,SCM,1
+BGD,Bangladesh,Republic,PARL,1
+BEL,Belgium,Monarchy,CMC,0
+BEN,Benin,Republic,PRES,2
+BOL,Bolivia,Republic,PRES,1
+BIH,Bosnia and Herzegovina,Republic,PARL,1
+BWA,Botswana,Republic,PARL,1
+BRA,Brazil,Republic,PRES,1
+BGR,Bulgaria,Republic,PARL,0
+BFA,Burkina Faso,Other,PROV,2
+KHM,Cambodia,Monarchy,CMC,2
+CMR,Cameroon,Republic,PRES,2
+CAN,Canada,Monarchy,CMC,0
+TCD,Chad,Other,PROV,2
+CHL,Chile,Republic,PRES,0
+CHN,China,Republic,ONE,1
+COL,Colombia,Republic,PRES,1
+COM,Comoros,Republic,PRES,2
+COG,Congo,Republic,PRES,2
+COD,"Congo, The Democratic Republic of the",Republic,SEMI,2
+CRI,Costa Rica,Republic,PRES,0
+HRV,Croatia,Republic,PARL,0
+CYP,Cyprus,Republic,PRES,0
+CZE,Czechia,Republic,PARL,0
+CIV,Côte d'Ivoire,Republic,PRES,2
+DNK,Denmark,Monarchy,CMC,0
+DOM,Dominican Republic,Republic,PRES,1
+ECU,Ecuador,Republic,PRES,1
+EGY,Egypt,Republic,PRES,1
+SLV,El Salvador,Republic,PRES,1
+EST,Estonia,Republic,PARL,0
+SWZ,Eswatini,Monarchy,ABS,2
+ETH,Ethiopia,Republic,PARL,2
+FIN,Finland,Republic,PARL,0
+FRA,France,Republic,SEMI,0
+GAB,Gabon,Other,PROV,1
+GMB,Gambia,Republic,PRES,2
+GEO,Georgia,Republic,PARL,1
+DEU,Germany,Republic,PARL,0
+GHA,Ghana,Republic,PRES,2
+GRC,Greece,Republic,PARL,0
+GTM,Guatemala,Republic,PRES,1
+GIN,Guinea,Other,PROV,2
+HND,Honduras,Republic,PRES,1
+HUN,Hungary,Republic,PARL,0
+ISL,Iceland,Republic,PARL,0
+IND,India,Republic,PARL,1
+IDN,Indonesia,Republic,PRES,1
+IRN,Iran,Other,THEO,1
+IRQ,Iraq,Republic,PARL,1
+IRL,Ireland,Republic,PARL,0
+ISR,Israel,Republic,PARL,0
+ITA,Italy,Republic,PARL,0
+JAM,Jamaica,Monarchy,CMC,1
+JPN,Japan,Monarchy,CMC,0
+JOR,Jordan,Monarchy,SCM,1
+KAZ,Kazakhstan,Republic,PRES,1
+KEN,Kenya,Republic,PRES,2
+KWT,Kuwait,Monarchy,SCM,1
+KGZ,Kyrgyzstan,Republic,PRES,1
+LAO,Laos,Republic,ONE,2
+LVA,Latvia,Republic,PARL,0
+LBN,Lebanon,Republic,PARL,1
+LSO,Lesotho,Monarchy,CMC,2
+LBR,Liberia,Republic,PRES,2
+LBY,Libya,Other,PROV,1
+LTU,Lithuania,Republic,SEMI,0
+LUX,Luxembourg,Monarchy,CMC,0
+MDG,Madagascar,Republic,SEMI,2
+MWI,Malawi,Republic,PRES,2
+MYS,Malaysia,Monarchy,CMC,1
+MLI,Mali,Other,PROV,2
+MLT,Malta,Republic,PARL,0
+MRT,Mauritania,Republic,PRES,2
+MUS,Mauritius,Republic,PARL,0
+MEX,Mexico,Republic,PRES,1
+MDA,Moldova,Republic,PARL,1
+MNG,Mongolia,Republic,SEMI,1
+MNE,Montenegro,Republic,PARL,0
+MAR,Morocco,Monarchy,SCM,1
+MOZ,Mozambique,Republic,PRES,2
+MMR,Myanmar,Other,PROV,2
+NAM,Namibia,Republic,PRES,1
+NPL,Nepal,Republic,PARL,2
+NLD,Netherlands,Monarchy,CMC,0
+NZL,New Zealand,Monarchy,CMC,0
+NIC,Nicaragua,Republic,PRES,1
+NER,Niger,Other,PROV,2
+NGA,Nigeria,Republic,PRES,2
+MKD,North Macedonia,Republic,PARL,1
+NOR,Norway,Monarchy,CMC,0
+OMN,Oman,Monarchy,ABS,1
+PAK,Pakistan,Republic,PARL,2
+PAN,Panama,Republic,PRES,0
+PRY,Paraguay,Republic,PRES,1
+PER,Peru,Republic,PRES,1
+PHL,Philippines,Republic,PRES,1
+POL,Poland,Republic,SEMI,0
+PRT,Portugal,Republic,SEMI,0
+ROU,Romania,Republic,SEMI,0
+RUS,Russian Federation,Republic,SEMI,1
+SAU,Saudi Arabia,Monarchy,ABS,1
+SEN,Senegal,Republic,PRES,2
+SRB,Serbia,Republic,PARL,1
+SLE,Sierra Leone,Republic,PRES,2
+SGP,Singapore,Republic,PARL,0
+SVK,Slovakia,Republic,PARL,0
+SVN,Slovenia,Republic,PARL,0
+ZAF,South Africa,Republic,PARL,1
+KOR,South Korea,Republic,PRES,0
+ESP,Spain,Monarchy,CMC,0
+LKA,Sri Lanka,Republic,SEMI,1
+SWE,Sweden,Monarchy,CMC,0
+CHE,Switzerland,Republic,PARL,0
+TJK,Tajikistan,Republic,PRES,2
+TZA,Tanzania,Republic,PRES,2
+THA,Thailand,Monarchy,CMC,1
+TGO,Togo,Republic,PRES,2
+TTO,Trinidad and Tobago,Republic,PARL,0
+TUN,Tunisia,Republic,PRES,1
+TUR,Türkiye,Republic,PRES,1
+UGA,Uganda,Republic,PRES,2
+UKR,Ukraine,Republic,SEMI,1
+ARE,United Arab Emirates,Monarchy,ABS,1
+GBR,United Kingdom,Monarchy,CMC,0
+USA,United States,Republic,PRES,0
+URY,Uruguay,Republic,PRES,0
+UZB,Uzbekistan,Republic,PRES,1
+VEN,Venezuela,Republic,PRES,1
+VNM,Vietnam,Republic,ONE,1
+YEM,Yemen,Other,PROV,2
+ZMB,Zambia,Republic,PRES,2
+ZWE,Zimbabwe,Republic,PRES,2

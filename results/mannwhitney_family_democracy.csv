@@ -1,0 +1,4 @@
+metric,group_a,group_b,mean_a,mean_b,U,p_raw,p_holm,significant_05
+democracy_index,Monarchy,Other,6.225,1.926,377.0,1.4643125622875314e-06,2.928625124575063e-06,True
+democracy_index,Monarchy,Republic,6.225,5.305,2144.5,0.05247878797211471,0.05247878797211471,False
+democracy_index,Other,Republic,1.926,5.305,146.0,3.6180231572373365e-07,1.085406947171201e-06,True

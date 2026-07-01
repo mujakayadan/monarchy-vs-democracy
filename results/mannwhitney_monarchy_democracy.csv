@@ -1,0 +1,2 @@
+metric,group_a,group_b,mean_a,mean_b,U,p_raw,p_holm,significant_05
+democracy_index,Absolute,Constitutional,2.794,6.97,10.0,0.0022995522995522995,0.0022995522995522995,True

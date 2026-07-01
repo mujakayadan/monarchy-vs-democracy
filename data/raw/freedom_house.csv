@@ -1,0 +1,196 @@
+country,fh_total,fh_political_rights,fh_civil_liberties,fh_status
+Afghanistan,6,1,5,Not Free
+Albania,68,28,40,Partly Free
+Algeria,31,10,21,Not Free
+Andorra,93,38,55,Free
+Angola,28,10,18,Not Free
+Antigua and Barbuda,83,32,51,Free
+Argentina,85,35,50,Free
+Armenia,54,23,31,Partly Free
+Australia,95,39,56,Free
+Austria,93,37,56,Free
+Azerbaijan,7,0,7,Not Free
+Bahamas,90,38,52,Free
+Bahrain,12,2,10,Not Free
+Bangladesh,45,16,29,Partly Free
+Barbados,94,37,57,Free
+Belarus,7,1,6,Not Free
+Belgium,96,39,57,Free
+Belize,88,35,53,Free
+Benin,60,18,42,Partly Free
+Bhutan,68,32,36,Free
+Bolivia,65,26,39,Partly Free
+Bosnia and Herzegovina,52,17,35,Partly Free
+Botswana,75,31,44,Free
+Brazil,72,30,42,Free
+Brunei,27,7,20,Not Free
+Bulgaria,77,32,45,Free
+Burkina Faso,25,3,22,Not Free
+Burundi,15,4,11,Not Free
+Cambodia,23,4,19,Not Free
+Cameroon,15,6,9,Not Free
+Canada,97,39,58,Free
+Cape Verde,92,38,54,Free
+Central African Republic,5,1,4,Not Free
+Chad,15,1,14,Not Free
+Chile,95,38,57,Free
+China,9,-2,11,Not Free
+Colombia,70,31,39,Free
+Comoros,42,16,26,Partly Free
+Democratic Republic of the Congo,18,4,14,Not Free
+Republic of the Congo,17,2,15,Not Free
+Costa Rica,91,38,53,Free
+Croatia,82,34,48,Free
+Cuba,10,1,9,Not Free
+Cyprus,91,38,53,Free
+Czech Republic,95,37,58,Free
+Denmark,97,40,57,Free
+Djibouti,24,5,19,Not Free
+Dominica,92,37,55,Free
+Dominican Republic,68,27,41,Partly Free
+Ecuador,65,28,37,Partly Free
+Egypt,18,6,12,Not Free
+El Salvador,47,17,30,Partly Free
+Equatorial Guinea,5,0,5,Not Free
+Eritrea,3,1,2,Not Free
+Estonia,96,39,57,Free
+Eswatini,17,1,16,Not Free
+Ethiopia,18,8,10,Not Free
+Fiji,69,28,41,Partly Free
+Finland,100,40,60,Free
+France,89,38,51,Free
+Gabon,21,2,19,Not Free
+Gambia,50,22,28,Partly Free
+Georgia,55,21,34,Partly Free
+Germany,95,40,55,Free
+Ghana,80,35,45,Free
+Greece,85,35,50,Free
+Grenada,89,37,52,Free
+Guatemala,48,19,29,Partly Free
+Guinea,30,7,23,Not Free
+Guinea-Bissau,41,15,26,Partly Free
+Guyana,74,30,44,Free
+Haiti,24,6,18,Not Free
+Honduras,48,22,26,Partly Free
+Hungary,65,24,41,Partly Free
+Iceland,95,38,57,Free
+India,63,31,32,Partly Free
+Indonesia,56,28,28,Partly Free
+Iran,11,4,7,Not Free
+Iraq,31,16,15,Not Free
+Ireland,97,39,58,Free
+Israel,73,34,39,Free
+Italy,89,36,53,Free
+Ivory Coast,49,19,30,Partly Free
+Jamaica,80,33,47,Free
+Japan,96,40,56,Free
+Jordan,34,12,22,Partly Free
+Kazakhstan,23,5,18,Not Free
+Kenya,51,22,29,Partly Free
+Kiribati,89,36,53,Free
+Kosovo,60,28,32,Partly Free
+Kuwait,31,7,14,Not Free
+Kyrgyzstan,26,4,22,Not Free
+Laos,13,2,11,Not Free
+Latvia,89,37,52,Free
+Lebanon,39,13,26,Partly Free
+Lesotho,66,30,36,Free
+Liberia,64,30,34,Partly Free
+Libya,10,2,8,Not Free
+Liechtenstein,90,33,57,Free
+Lithuania,89,38,51,Free
+Luxembourg,97,38,59,Free
+Madagascar,55,21,34,Partly Free
+Malawi,65,28,37,Partly Free
+Malaysia,53,22,31,Partly Free
+Maldives,43,20,23,Partly Free
+Mali,24,6,18,Not Free
+Malta,87,35,52,Free
+Marshall Islands,93,38,55,Free
+Mauritania,39,15,24,Partly Free
+Mauritius,86,35,51,Free
+Mexico,59,26,33,Partly Free
+Micronesia,92,37,55,Free
+Moldova,60,25,35,Partly Free
+Monaco,82,25,57,Free
+Mongolia,84,36,48,Free
+Montenegro,69,27,42,Partly Free
+Morocco,37,13,24,Partly Free
+Mozambique,41,12,29,Partly Free
+Myanmar,7,0,7,Not Free
+Namibia,73,28,45,Free
+Nauru,75,32,43,Free
+Nepal,62,28,34,Partly Free
+Netherlands,97,39,58,Free
+New Zealand,99,40,59,Free
+Nicaragua,14,2,12,Not Free
+Niger,30,5,25,Not Free
+Nigeria,44,20,24,Partly Free
+North Korea,3,0,3,Not Free
+North Macedonia,67,28,39,Partly Free
+Norway,99,39,60,Free
+Oman,24,6,18,Not Free
+Pakistan,32,12,20,Partly Free
+Palau,92,37,55,Free
+Panama,83,35,48,Free
+Papua New Guinea,61,22,39,Partly Free
+Paraguay,63,26,37,Partly Free
+Peru,67,28,39,Partly Free
+Philippines,58,25,33,Partly Free
+Poland,82,34,48,Free
+Portugal,96,39,57,Free
+Qatar,25,7,18,Not Free
+Romania,82,34,48,Free
+Russia,12,4,8,Not Free
+Rwanda,21,7,14,Not Free
+Samoa,84,32,52,Free
+San Marino,97,39,58,Free
+Sao Tome and Principe,84,35,49,Free
+Saudi Arabia,9,1,8,Not Free
+Senegal,69,30,39,Free
+Serbia,56,18,38,Partly Free
+Seychelles,80,34,46,Free
+Sierra Leone,59,23,36,Partly Free
+Singapore,48,19,29,Partly Free
+Slovakia,89,36,53,Free
+Slovenia,96,39,57,Free
+Solomon Islands,75,28,47,Free
+Somalia,8,2,6,Not Free
+South Africa,81,34,47,Free
+South Korea,81,32,49,Free
+South Sudan,1,-3,4,Not Free
+Spain,90,37,53,Free
+Sri Lanka,58,26,32,Partly Free
+Saint Kitts and Nevis,89,35,54,Free
+Saint Lucia,91,38,53,Free
+Saint Vincent and the Grenadines,90,36,54,Free
+Sudan,2,-3,5,Not Free
+Suriname,80,34,46,Free
+Sweden,99,40,59,Free
+Switzerland,96,39,57,Free
+Syria,5,-3,8,Not Free
+Taiwan,94,38,56,Free
+Tajikistan,5,0,5,Not Free
+Tanzania,35,11,24,Not Free
+Thailand,34,11,23,Not Free
+Timor-Leste,72,33,39,Free
+Togo,41,14,27,Partly Free
+Tonga,80,30,50,Free
+Trinidad and Tobago,82,33,49,Free
+Tunisia,44,11,33,Partly Free
+Turkey,33,17,16,Not Free
+Turkmenistan,1,0,1,Not Free
+Tuvalu,93,37,56,Free
+Uganda,34,10,24,Not Free
+Ukraine,51,23,28,Partly Free
+United Arab Emirates,18,5,13,Not Free
+United Kingdom,92,39,53,Free
+United States,84,34,50,Free
+Uruguay,96,40,56,Free
+Uzbekistan,12,2,10,Not Free
+Vanuatu,82,32,50,Free
+Venezuela,13,0,13,Not Free
+Vietnam,20,4,16,Not Free
+Yemen,10,1,9,Not Free
+Zambia,53,22,31,Partly Free
+Zimbabwe,26,9,17,Not Free

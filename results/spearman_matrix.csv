@@ -1,0 +1,7 @@
+,Democracy Index (0-10),Freedom House score (0-100),Human Development Index,Happiness ladder score,Life expectancy (years),GDP per capita (PPP)
+Democracy Index (0-10),1.0,0.96,0.675,0.62,0.607,0.641
+Freedom House score (0-100),0.96,1.0,0.593,0.599,0.498,0.533
+Human Development Index,0.675,0.593,1.0,0.825,0.913,0.962
+Happiness ladder score,0.62,0.599,0.825,1.0,0.779,0.823
+Life expectancy (years),0.607,0.498,0.913,0.779,1.0,0.871
+GDP per capita (PPP),0.641,0.533,0.962,0.823,0.871,1.0

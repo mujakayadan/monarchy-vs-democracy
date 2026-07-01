@@ -1,0 +1,142 @@
+iso3,country,family,leaf,regime_label,pc1,pc2
+AFG,Afghanistan,Other,PROV,Provisional government,-4.964564198735592,-0.24641512823718137
+ALB,Albania,Republic,PARL,Parliamentary republic,0.8231980191302226,0.033158028249900544
+DZA,Algeria,Republic,SEMI,Semi-presidential republic,-0.4995984683834972,-1.094921264312485
+ARG,Argentina,Republic,PRES,Presidential republic,1.5016706565045856,0.2658061194733071
+ARM,Armenia,Republic,PARL,Parliamentary republic,0.39816180887183394,-0.3849626148234458
+AUS,Australia,Monarchy,CMC,Constitutional monarchy,3.13015336060612,0.320376834390607
+AUT,Austria,Republic,PARL,Parliamentary republic,2.822193825772944,0.25988392444693653
+AZE,Azerbaijan,Republic,PRES,Presidential republic,-1.0552535620965504,-1.7137048036289966
+BHR,Bahrain,Monarchy,SCM,Semi-constitutional monarchy,0.4432384563329625,-2.6193163460521767
+BGD,Bangladesh,Republic,PARL,Parliamentary republic,-1.321983693044662,0.07549560524121669
+BEL,Belgium,Monarchy,CMC,Constitutional monarchy,2.8655200892120525,0.10893703444225078
+BEN,Benin,Republic,PRES,Presidential republic,-2.573588249634418,1.3891208387246858
+BOL,Bolivia,Republic,PRES,Presidential republic,-0.5233109301364649,0.21461202414185582
+BIH,Bosnia and Herzegovina,Republic,PARL,Parliamentary republic,0.5458551306976515,-0.6116561844611389
+BWA,Botswana,Republic,PARL,Parliamentary republic,-0.4772848107200297,1.5273482510548504
+BRA,Brazil,Republic,PRES,Presidential republic,0.9341848954567882,0.23775134849264676
+BGR,Bulgaria,Republic,PARL,Parliamentary republic,1.0474584624814285,0.23707376962422777
+BFA,Burkina Faso,Other,PROV,Provisional government,-3.611748874433381,0.3687011791703035
+KHM,Cambodia,Monarchy,CMC,Constitutional monarchy,-2.213300529238964,-0.48345549191948045
+CMR,Cameroon,Republic,PRES,Presidential republic,-2.7747202582633954,-0.4324334275558527
+CAN,Canada,Monarchy,CMC,Constitutional monarchy,2.9171168970806325,0.4568849662521113
+TCD,Chad,Other,PROV,Provisional government,-4.341769585876549,0.3439385370060885
+CHL,Chile,Republic,PRES,Presidential republic,2.1553688232380077,0.5699775002688544
+CHN,China,Republic,ONE,One-party state,-0.530565607075988,-2.20245369383873
+COL,Colombia,Republic,PRES,Presidential republic,0.8347089888018272,0.1655053854047912
+COM,Comoros,Republic,PRES,Presidential republic,-2.6971740282115997,0.350644642832948
+COG,Congo,Republic,PRES,Presidential republic,-2.2789173818440873,-0.6083466654260173
+COD,"Congo, The Democratic Republic of the",Republic,SEMI,Semi-presidential republic,-4.0639941306721745,0.20803199959231544
+CRI,Costa Rica,Republic,PRES,Presidential republic,2.284669620334727,0.5552972594690869
+HRV,Croatia,Republic,PARL,Parliamentary republic,1.620591609564457,0.07380190707412475
+CYP,Cyprus,Republic,PRES,Presidential republic,2.231033888007447,0.23801639956737802
+CZE,Czechia,Republic,PARL,Parliamentary republic,2.542534354594536,0.43738135814801665
+CIV,Côte d'Ivoire,Republic,PRES,Presidential republic,-2.0157410520778205,0.6666725057131377
+DNK,Denmark,Monarchy,CMC,Constitutional monarchy,3.4269777991228514,0.36189519535594017
+DOM,Dominican Republic,Republic,PRES,Presidential republic,0.6094473970048142,0.3573078454088209
+ECU,Ecuador,Republic,PRES,Presidential republic,0.394189374414035,-0.07868950347660167
+EGY,Egypt,Republic,PRES,Presidential republic,-1.6538853380751761,-1.0407189398555514
+SLV,El Salvador,Republic,PRES,Presidential republic,-0.4137490931805504,-0.27281651150455577
+EST,Estonia,Republic,PARL,Parliamentary republic,2.3184737902788513,0.6155240933803277
+SWZ,Eswatini,Monarchy,ABS,Absolute monarchy,-2.5092761278656677,-0.5562950582979761
+ETH,Ethiopia,Republic,PARL,Parliamentary republic,-3.2235052160939612,0.09987684980843198
+FIN,Finland,Republic,PARL,Parliamentary republic,3.4183938899950923,0.46808266043491414
+FRA,France,Republic,SEMI,Semi-presidential republic,2.6152458373831746,0.16008526498009606
+GAB,Gabon,Other,PROV,Provisional government,-1.477025264607136,-1.2068396020570893
+GMB,Gambia,Republic,PRES,Presidential republic,-2.4389566541300605,0.9931507105662662
+GEO,Georgia,Republic,PARL,Parliamentary republic,0.23674624215748494,-0.45017104187027196
+DEU,Germany,Republic,PARL,Parliamentary republic,2.9133368401013597,0.42280749218953406
+GHA,Ghana,Republic,PRES,Presidential republic,-1.2055825482074314,1.7065618541407974
+GRC,Greece,Republic,PARL,Parliamentary republic,2.0645064088092364,0.3943502175644286
+GTM,Guatemala,Republic,PRES,Presidential republic,-0.44589318380149273,-0.25328449301290695
+GIN,Guinea,Other,PROV,Provisional government,-3.1743402017589597,0.09349380471654524
+HND,Honduras,Republic,PRES,Presidential republic,-0.7951891323733261,0.095982756412728
+HUN,Hungary,Republic,PARL,Parliamentary republic,1.2370579688932062,-0.16778728809993287
+ISL,Iceland,Republic,PARL,Parliamentary republic,3.489341870705164,0.2952351503835647
+IND,India,Republic,PARL,Parliamentary republic,-0.5507387471704498,1.1170269454726893
+IDN,Indonesia,Republic,PRES,Presidential republic,-0.13479920828416284,0.41595498433466177
+IRN,Iran,Other,THEO,Theocracy,-0.9380142953079035,-1.9646254241931709
+IRQ,Iraq,Republic,PARL,Parliamentary republic,-1.3372695168227755,-0.8250219054040234
+IRL,Ireland,Republic,PARL,Parliamentary republic,3.3893000024037576,0.3248052453509952
+ISR,Israel,Republic,PARL,Parliamentary republic,2.5833680182772505,-0.3326795058740084
+ITA,Italy,Republic,PARL,Parliamentary republic,2.5257005564035535,0.06491788975020081
+JAM,Jamaica,Monarchy,CMC,Constitutional monarchy,0.19740058597954827,1.0197833616143046
+JPN,Japan,Monarchy,CMC,Constitutional monarchy,2.6336128432064223,0.4987107600505033
+JOR,Jordan,Monarchy,SCM,Semi-constitutional monarchy,-1.0659911138937848,-0.7947884414884719
+KAZ,Kazakhstan,Republic,PRES,Presidential republic,0.02849651632434464,-1.7734545043838241
+KEN,Kenya,Republic,PRES,Presidential republic,-1.879148003279629,0.8949915042935495
+KWT,Kuwait,Monarchy,SCM,Semi-constitutional monarchy,0.8896808246214909,-2.235098395567562
+KGZ,Kyrgyzstan,Republic,PRES,Presidential republic,-1.133636110446334,-0.8202250204094924
+LAO,Laos,Republic,ONE,One-party state,-2.1898747790399566,-1.1630267117532092
+LVA,Latvia,Republic,PARL,Parliamentary republic,1.815301783861159,0.5767973394712466
+LBN,Lebanon,Republic,PARL,Parliamentary republic,-1.2942717220448274,-0.4495901171257939
+LSO,Lesotho,Monarchy,CMC,Constitutional monarchy,-2.6735087852606436,2.180530835740446
+LBR,Liberia,Republic,PRES,Presidential republic,-2.633959328549338,1.917360817953215
+LBY,Libya,Other,PROV,Provisional government,-1.390039795944364,-1.5327918473708122
+LTU,Lithuania,Republic,SEMI,Semi-presidential republic,2.172826106874844,0.34510002639487974
+LUX,Luxembourg,Monarchy,CMC,Constitutional monarchy,3.4106506717611484,0.20943917652375407
+MDG,Madagascar,Republic,SEMI,Semi-presidential republic,-2.8012957723056764,1.6604048318760651
+MWI,Malawi,Republic,PRES,Presidential republic,-2.601917941468466,1.9535240372568592
+MYS,Malaysia,Monarchy,CMC,Constitutional monarchy,0.9721958740231087,-0.15612812624023725
+MLI,Mali,Other,PROV,Provisional government,-3.762252578781578,0.380038117524363
+MLT,Malta,Republic,PARL,Parliamentary republic,2.5384580193982775,0.11998917682494711
+MRT,Mauritania,Republic,PRES,Presidential republic,-2.05890717025392,0.24868017842323023
+MUS,Mauritius,Republic,PARL,Parliamentary republic,1.2278996850435786,1.044277080435983
+MEX,Mexico,Republic,PRES,Presidential republic,0.7751460188413566,-0.4176471065745052
+MDA,Moldova,Republic,PARL,Parliamentary republic,0.1345169228199173,0.2428727456274722
+MNG,Mongolia,Republic,SEMI,Semi-presidential republic,0.4765187125138585,0.8866310869135943
+MNE,Montenegro,Republic,PARL,Parliamentary republic,1.2174995246282663,0.027829546249894043
+MAR,Morocco,Monarchy,SCM,Semi-constitutional monarchy,-0.9334390033139665,-0.1983139225009821
+MOZ,Mozambique,Republic,PRES,Presidential republic,-2.9606436241643665,0.7282879583697107
+MMR,Myanmar,Other,PROV,Provisional government,-3.0585132787455427,-1.0663190116874806
+NAM,Namibia,Republic,PRES,Presidential republic,-0.6971843832183575,1.2743518130695393
+NPL,Nepal,Republic,PARL,Parliamentary republic,-1.2197115461881949,0.636018198493909
+NLD,Netherlands,Monarchy,CMC,Constitutional monarchy,3.2897647701862076,0.3467899469896813
+NZL,New Zealand,Monarchy,CMC,Constitutional monarchy,3.0767116400295413,0.7322656534714415
+NIC,Nicaragua,Republic,PRES,Presidential republic,-1.2042052354264456,-1.6140264565831957
+NER,Niger,Other,PROV,Provisional government,-3.721636319950656,0.49364228510372815
+NGA,Nigeria,Republic,PRES,Presidential republic,-2.5965424704147506,0.9009190299043152
+MKD,North Macedonia,Republic,PARL,Parliamentary republic,0.6900398277663533,0.13835990410579974
+NOR,Norway,Monarchy,CMC,Constitutional monarchy,3.610295845948713,0.46985369551832273
+OMN,Oman,Monarchy,ABS,Absolute monarchy,0.3762925991459452,-2.012639789057284
+PAK,Pakistan,Republic,PARL,Parliamentary republic,-2.4225499119258442,-0.09478485479922134
+PAN,Panama,Republic,PRES,Presidential republic,1.7071731964985775,0.1709490172170787
+PRY,Paraguay,Republic,PRES,Presidential republic,0.34116895896859856,0.1521921787865117
+PER,Peru,Republic,PRES,Presidential republic,0.6018427113956493,0.00038641582384556515
+PHL,Philippines,Republic,PRES,Presidential republic,-0.1404233085644913,0.5681453568159277
+POL,Poland,Republic,SEMI,Semi-presidential republic,2.0760455158897364,0.12485928277861241
+PRT,Portugal,Republic,SEMI,Semi-presidential republic,2.3209422619427147,0.5613361713147957
+ROU,Romania,Republic,SEMI,Semi-presidential republic,1.4989968584611615,0.011950640081974644
+RUS,Russian Federation,Republic,SEMI,Semi-presidential republic,-0.4489036632230844,-2.160360881075816
+SAU,Saudi Arabia,Monarchy,ABS,Absolute monarchy,0.4267461490680322,-2.786800995431122
+SEN,Senegal,Republic,PRES,Presidential republic,-1.4877863679004844,1.4425008807942072
+SRB,Serbia,Republic,PARL,Parliamentary republic,1.0204631557237847,-0.3549097819230003
+SLE,Sierra Leone,Republic,PRES,Presidential republic,-3.2422610113303714,1.680376505703562
+SGP,Singapore,Republic,PARL,Parliamentary republic,2.2411517889218806,-1.4230641082668827
+SVK,Slovakia,Republic,PARL,Parliamentary republic,1.8733567075479793,0.3749165085573427
+SVN,Slovenia,Republic,PARL,Parliamentary republic,2.698687960542157,0.2688801368568397
+ZAF,South Africa,Republic,PARL,Parliamentary republic,-0.12507539490100467,1.4064697066994265
+KOR,South Korea,Republic,PRES,Presidential republic,2.365122672582767,-0.01971771776341121
+ESP,Spain,Monarchy,CMC,Constitutional monarchy,2.6246141851459472,0.22069624724779197
+LKA,Sri Lanka,Republic,SEMI,Semi-presidential republic,-0.2511370089914484,0.3694091200637203
+SWE,Sweden,Monarchy,CMC,Constitutional monarchy,3.4556652721435124,0.42224209513231115
+CHE,Switzerland,Republic,PARL,Parliamentary republic,3.4321679166870362,0.3091756624046088
+TJK,Tajikistan,Republic,PRES,Presidential republic,-2.085250001495752,-1.424351539349077
+TZA,Tanzania,Republic,PRES,Presidential republic,-2.4851324617882113,0.8026918795550048
+THA,Thailand,Monarchy,CMC,Constitutional monarchy,0.4434942385916978,-0.6555157959909292
+TGO,Togo,Republic,PRES,Presidential republic,-2.8864647500727822,0.5327234216126031
+TTO,Trinidad and Tobago,Republic,PARL,Parliamentary republic,1.0608198273790317,0.650089364522172
+TUN,Tunisia,Republic,PRES,Presidential republic,-0.6102358350997487,-0.29039248003572776
+TUR,Türkiye,Republic,PRES,Presidential republic,0.21872333966860064,-1.2563296597093947
+UGA,Uganda,Republic,PRES,Presidential republic,-2.331345983442813,0.4563527461906216
+UKR,Ukraine,Republic,SEMI,Semi-presidential republic,-0.3766509086935438,-0.146818104291364
+ARE,United Arab Emirates,Monarchy,ABS,Absolute monarchy,1.14919318058738,-2.657739483705947
+GBR,United Kingdom,Monarchy,CMC,Constitutional monarchy,2.735164737671601,0.3092858265508814
+USA,United States,Republic,PRES,Presidential republic,2.5113007325800707,0.06299947438492912
+URY,Uruguay,Republic,PRES,Presidential republic,2.184836969246782,0.8922766964920146
+UZB,Uzbekistan,Republic,PRES,Presidential republic,-1.2057498388793688,-1.6535350747647646
+VEN,Venezuela,Republic,PRES,Presidential republic,-1.2023627952822646,-1.6006443394014365
+VNM,Vietnam,Republic,ONE,One-party state,-0.6393914528518024,-1.6052427916014766
+YEM,Yemen,Other,PROV,Provisional government,-3.6349564713516833,-0.33887941286597323
+ZMB,Zambia,Republic,PRES,Presidential republic,-2.062715687928741,1.258225603513671
+ZWE,Zimbabwe,Republic,PRES,Presidential republic,-3.083920288318376,0.1816749392862015
