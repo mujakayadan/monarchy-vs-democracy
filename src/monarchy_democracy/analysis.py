@@ -308,15 +308,39 @@ def run_all() -> dict:
     if not crosstab.empty:
         crosstab.to_csv(RESULTS / "regime_category_crosstab.csv")
 
+    complete = _complete_features(df)
+    ols_data = df.dropna(subset=["democracy_index", "log_gdp_per_capita"])
+
+    coverage_cols = {
+        "democracy_index": "n_democracy_index",
+        "fh_total": "n_freedom_house",
+        "hdi": "n_hdi",
+        "happiness_score": "n_happiness",
+        "gdp_per_capita_ppp": "n_gdp",
+        "life_expectancy": "n_life_expectancy",
+    }
+    coverage = {
+        key: int(df[col].notna().sum()) for col, key in coverage_cols.items() if col in df
+    }
+
     # Headline numbers for the paper.
     summary = {
         "n_countries": int(len(df)),
+        "n_complete_case": int(len(complete)),
+        "n_ols": int(len(ols_data)),
         "n_with_democracy_index": int(df["democracy_index"].notna().sum())
         if "democracy_index" in df
         else 0,
         "n_monarchies": int(df["is_monarchy"].sum()),
+        "n_republics": int((df["family"] == "Republic").sum()),
+        "n_other": int((df["family"] == "Other").sum()),
+        "n_regime_leaves": int(df["leaf"].nunique()),
+        **coverage,
         "family_counts": df["family"].value_counts().to_dict(),
         "leaf_counts": df["leaf"].value_counts().to_dict(),
+        "n_presidential": int((df["leaf"] == "PRES").sum()),
+        "n_parliamentary": int((df["leaf"] == "PARL").sum()),
+        "n_ceremonial_monarchy": int((df["leaf"] == "CMC").sum()),
         "mean_democracy_by_family": df.groupby("family")["democracy_index"]
         .mean()
         .round(3)

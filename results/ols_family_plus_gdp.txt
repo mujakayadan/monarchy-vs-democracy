@@ -3,8 +3,8 @@
 Dep. Variable:        democracy_index   R-squared:                       0.438
 Model:                            OLS   Adj. R-squared:                  0.427
 Method:                 Least Squares   F-statistic:                     41.32
-Date:                Tue, 30 Jun 2026   Prob (F-statistic):           8.46e-20
-Time:                        15:04:04   Log-Likelihood:                -327.56
+Date:                Mon, 06 Jul 2026   Prob (F-statistic):           8.46e-20
+Time:                        11:30:53   Log-Likelihood:                -327.56
 No. Observations:                 163   AIC:                             663.1
 Df Residuals:                     159   BIC:                             675.5
 Df Model:                           3                                         

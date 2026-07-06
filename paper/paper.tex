@@ -113,9 +113,27 @@ competition. The other group holds theocracies and provisional or military
 governments. In our data set \nMonarchies{} of the \nCountries{} countries are
 monarchies of some kind.
 
-\section{Data}
-We combine six public sources. Each country is matched across sources by its ISO
-three letter code. Table~\ref{tab:sources} lists what we use.
+\section{Materials and Methods}
+
+\subsection{Regime typology and country sample}
+Each country was assigned to one of \nRegimeLeaves{} leaf categories in the tree
+shown in Figure~\ref{fig:tree}. The assignment rests on a curated mapping keyed by
+ISO 3166-1 alpha-3 codes. We drew on the Wikipedia list of countries by system of
+government and standard reference works, then checked edge cases by hand. Monarchies
+split by how much real power the monarch holds. Republics split by how executive
+power is formed. A small other group holds theocracies and provisional governments.
+
+The sample covers \nCountries{} sovereign states and partially recognised states with
+enough data to classify. Of these, \nMonarchies{} are monarchies, \nRepublics{} are
+republics, and \nOther{} fall in the other group. The largest leaf categories are
+presidential republics (\nPresidential{}), parliamentary republics (\nParliamentary{}),
+and ceremonial constitutional monarchies (\nCeremonialMonarchy{}). Countries in
+transition or with disputed status were excluded when ISO matching failed.
+
+\subsection{Data sources and integration}
+We combined six public measures of democracy, freedom, and quality of life.
+Table~\ref{tab:sources} lists the source and scale for each. Table~\ref{tab:coverage}
+reports how many countries had non-missing values and which years the data refer to.
 
 \begin{table}[H]
 \centering
@@ -135,29 +153,71 @@ Life expectancy & World Bank \cite{worldbank} & years \\
 \end{tabular}
 \end{table}
 
-The Democracy Index covers \nDemocracyIndex{} of our countries. The other measures
-cover most of the rest. Economic and health figures come straight from the World
-Bank application programming interface, which keeps the pipeline easy to repeat.
+\begin{table}[H]
+\centering
+\caption{Data coverage by measure.}
+\label{tab:coverage}
+\input{tables/coverage.tex}
+\end{table}
 
-\section{Methods}
-We work in three steps.
+Every table was stored as a comma-separated file under \texttt{data/raw/}. Country
+names were reconciled to ISO3 codes with \texttt{pycountry} and a manual fixup list
+for common spelling variants (for example South Korea, DR Congo, Eswatini). The
+World Bank indicators were pulled live through the public API. All other sources
+were downloaded once and kept in the repository for full reproducibility. The merged
+master file lives at \texttt{data/processed/master.csv}.
 
-First we describe. For each governing system we report the number of countries and
-the average score on every measure.
+\subsection{Descriptive and inferential statistics}
+We began with simple group summaries. For each governing family and each leaf of the
+tree we report the number of countries and the mean score on every measure.
 
-Second we test. The groups are uneven in size, and the scores are not neatly bell
-shaped, so we use the Kruskal-Wallis test to check whether the groups differ at all.
-We then run an ordinary least squares regression that explains the Democracy Index
-with the governing family and with national income. Income enters as the base ten
-logarithm of GDP per capita, because the link between wealth and democracy is closer
-to flat in log terms \cite{lipset1959}.
+We then tested whether the groups differ. The groups are uneven in size and the
+scores are not neatly bell shaped, so parametric tests would be a poor fit. We used
+the Kruskal-Wallis test to ask whether the three families differ on each metric. When
+that test was significant for the Democracy Index, we followed up with pairwise
+Mann-Whitney U tests and corrected for multiple comparisons with the Holm-Bonferroni
+method. We also computed Spearman rank correlations across all six measures to see
+how democracy, freedom, and quality of life move together.
 
-Third we look for structure with machine learning. We standardise the six measures
-and run principal component analysis to see how the measures relate. We run a
-k-means clustering to see whether governing families form natural clusters in this
-space. Finally we train a random forest, both to predict the governing family from
-quality of life measures and to predict the Democracy Index from social and economic
-measures. The random forest gives us a ranking of which inputs matter most.
+\subsection{Regression analysis}
+We ran ordinary least squares regression with the Democracy Index as the dependent
+variable. The first model used governing family alone, with republic as the reference
+category. The second model added the base ten logarithm of GDP per capita (PPP) as a
+control, because the link between wealth and democracy is closer to flat in log terms
+\cite{lipset1959}. Both models used complete cases where the Democracy Index and GDP
+figure were both available (\nOls{} countries). We report coefficients, standard
+errors, p-values, and $R^2$.
+
+\subsection{Multivariate and machine-learning analysis}
+For the multivariate work we kept only countries with non-missing values on all six
+measures (\nCompleteCase{} countries). Each measure was standardised to zero mean
+and unit variance before analysis.
+
+We ran principal component analysis with two components. PCA sign is arbitrary, so we
+fixed the orientation for readability: PC1 positive points toward higher development
+and income, PC2 positive points toward higher democracy and freedom.
+
+We applied k-means clustering with $k = 3$ clusters and ten random restarts. We then
+compared the resulting clusters to the governing families with the adjusted Rand
+index, where zero means no agreement.
+
+We trained two random forest models with 400 trees each and five-fold cross
+validation. The first classified governing family from quality-of-life measures
+(HDI, happiness, life expectancy, log GDP). The second predicted the Democracy Index
+from those same socio-economic inputs. Both models report cross-validated accuracy
+or $R^2$ and variable importance rankings.
+
+\subsection{Software and reproducibility}
+The pipeline was written in Python 3.12. We used \texttt{pandas} and \texttt{numpy}
+for data handling, \texttt{scipy} and \texttt{statsmodels} for statistics,
+\texttt{scikit-learn} for machine learning, and \texttt{matplotlib} for figures. The
+project is managed with \texttt{uv} and published at
+\texttt{github.com/mujakayadan/monarchy-vs-democracy}.
+
+The workflow runs in numbered scripts: fetch raw data, merge to ISO3, analyse, generate
+figures, and build LaTeX tables. Running \texttt{uv run python scripts/03\_analyze.py}
+through \texttt{scripts/05\_tables.py} regenerates every number and table in this
+paper. The PDF is compiled with \texttt{pdflatex} and \texttt{bibtex}.
 
 \section{Results}
 

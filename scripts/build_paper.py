@@ -1,4 +1,4 @@
-"""Compile the LaTeX paper with pdflatex and bibtex.
+"""Compile the LaTeX papers (English and Turkish) with pdflatex and bibtex.
 
 Run the data pipeline first (scripts 01 through 05) so the figures, tables, and
 macros exist. This script only handles the LaTeX build.
@@ -12,6 +12,11 @@ from pathlib import Path
 
 PAPER_DIR = Path("paper")
 
+PAPERS = [
+    ("paper.tex", "paper.pdf"),
+    ("paper_tr.tex", "paper_tr.pdf"),
+]
+
 
 def run(cmd: list[str]) -> None:
     print(f"  $ {' '.join(cmd)}")
@@ -22,14 +27,21 @@ def run(cmd: list[str]) -> None:
         raise SystemExit(f"Command failed: {' '.join(cmd)}")
 
 
+def compile_paper(tex: str) -> None:
+    base = tex.removesuffix(".tex")
+    print(f"Compiling {tex}...")
+    run(["pdflatex", "-interaction=nonstopmode", tex])
+    run(["bibtex", base])
+    run(["pdflatex", "-interaction=nonstopmode", tex])
+    run(["pdflatex", "-interaction=nonstopmode", tex])
+
+
 def main() -> None:
-    print("Compiling paper...")
-    run(["pdflatex", "-interaction=nonstopmode", "paper.tex"])
-    run(["bibtex", "paper"])
-    run(["pdflatex", "-interaction=nonstopmode", "paper.tex"])
-    run(["pdflatex", "-interaction=nonstopmode", "paper.tex"])
-    pdf = PAPER_DIR / "paper.pdf"
-    print(f"Done. Wrote {pdf.resolve()}")
+    for tex, pdf_name in PAPERS:
+        compile_paper(tex)
+        pdf = PAPER_DIR / pdf_name
+        print(f"  wrote {pdf.resolve()}")
+    print("Done.")
 
 
 if __name__ == "__main__":

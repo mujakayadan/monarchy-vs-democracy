@@ -54,7 +54,13 @@ cd paper
 pdflatex paper.tex && bibtex paper && pdflatex paper.tex && pdflatex paper.tex
 ```
 
-Or run the helper build script:
+Turkish version:
+
+```bash
+pdflatex paper_tr.tex && bibtex paper_tr && pdflatex paper_tr.tex && pdflatex paper_tr.tex
+```
+
+Or run the helper build script (builds both English and Turkish PDFs):
 
 ```bash
 uv run python scripts/build_paper.py

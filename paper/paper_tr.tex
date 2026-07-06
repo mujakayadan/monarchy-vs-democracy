@@ -1,0 +1,395 @@
+\documentclass[11pt]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{babel}
+\usepackage[edges]{forest}
+\usepackage{xcolor}
+\usepackage[turkish,shorthands=off]{babel}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{../figures/}}
+
+\input{tables_tr/summary_macros.tex}
+
+\title{Taçlar ve Oylar:\\ Yönetim Sistemleri Demokrasi, Özgürlük ve Yaşam Kalitesi ile Nasıl İlişkilidir?}
+\author{Muja Kayadan\\ \texttt{mujakayadan@outlook.com}}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+İnsanlar sık sık basit bir soru sorar. Monarşiler cumhuriyetlerden daha mı az özgür?
+Bu çalışma bu soruyu \nCountries{} ülkenin verisiyle test eder. Her ülkeyi mutlak
+monarşiden tek partili rejime uzanan bir yönetim ağacına yerleştiririz. Sonra bu
+sistemleri Demokrasi Endeksi, Freedom House skorları, İnsani Gelişme Endeksi, Dünya
+Mutluluk Raporu, yaşam beklentisi ve gelirle karşılaştırırız. Ana bulgu şudur:
+monarşi ile cumhuriyet ayrımı yanlış bakış açısıdır. Anayasal monarşiler özgürlük
+sıralamasının zirvesinde, parlamenter cumhuriyetlerin hemen yanındadır. Mutlak
+monarşiler ise tek partili rejimlerin yanında, listenin dibindedir. Ulusal gelir
+hesaba katıldığında monarşi etiketi demokrasiyi neredeyse hiç açıklamaz. Önemli olan
+iktidarın nasıl örgütlendiği ve ülkenin ne kadar zengin olduğudur.
+\end{abstract}
+
+\clearpage
+\listoffigures
+\listoftables
+\clearpage
+
+\section{Giriş}
+Monarşi ile demokrasi kelimeleri zıt gibi durur. Monark iktidarı miras alır. Demokrasi
+iktidarı seçimle dağıtır. Bu yüzden krali veya kraliçesi olan bir ülkenin cumhurbaşkanı
+olan bir ülkeden daha az özgür olduğunu varsaymak kolaydır.
+
+Gerçek tablo daha ilginçtir. Birleşik Krallık, İsveç ve Japonya'nın hepsinde monark
+vardır ve hepsi güçlü demokrasilerdir. Suudi Arabistan ve Umman'da da monark vardır
+ve ikisi de dünyanın en az özgür ülkeleri arasındadır. Monarşi etiketi çok farklı iki
+şeyi gizler.
+
+Bu makale soruyu ciddiye alır ve sayılarla yanıtlar. \nCountries{} ülkeyi ayrıntılı bir
+yönetim ağacına sınıflandırırız. Sonra her sistemin demokrasi, özgürlük ve yaşam
+kalitesi ölçütlerinde nasıl puan aldığını inceleriz. Gerçek örüntüleri gürültüden
+ayırmak için sade istatistik ve birkaç makine öğrenmesi aracı kullanırız. Amaç,
+özgürlük ve insan refahını gerçekten neyin izlediğini görmektir.
+
+\section{Yönetim sistemleri ağacı}
+Monarşi ile cumhuriyet arasında ikili bir ayrım çok şeyi kaybettirir. Sadece kurdele
+kesen anayasal bir monark, kabineyi yöneten bir krala hiç benzemez. Adil bir seçimle
+seçilen bir cumhurbaşkanı, tek partili bir devletin liderine hiç benzemez. Bu yüzden
+bir ağaç kullanırız. İlk düzey monarşileri, cumhuriyetleri ve küçük bir diğer grubu
+ayırt eder. Alt düzeyler yürütme iktidarının gerçekte nasıl işlediğini yakalar.
+Şekil~\ref{fig:tree} tam sınıflandırmayı gösterir.
+
+\begin{figure}[H]
+\centering
+\begin{forest}
+for tree={
+  draw, rounded corners, align=center, font=\small,
+  edge={-},
+  l sep=10pt, s sep=8pt,
+  grow=south,
+  parent anchor=south, child anchor=north,
+}
+[Yönetim sistemi, fill=gray!12
+  [Monarşi, fill=violet!12
+    [Mutlak, fill=violet!8]
+    [Anayasal, fill=violet!8
+      [Törensel, fill=violet!5]
+      [Yarı\\anayasal, fill=violet!5]
+    ]
+  ]
+  [Cumhuriyet, fill=blue!12
+    [Başkanlık, fill=blue!8]
+    [Yarı\\başkanlık, fill=blue!8]
+    [Parlamenter, fill=blue!8]
+    [Tek partili, fill=blue!8]
+  ]
+  [Diğer, fill=gray!18
+    [Teokrasi, fill=gray!10]
+    [Geçici, fill=gray!10]
+  ]
+]
+\end{forest}
+\caption{Bu çalışmada kullanılan rejim sınıflandırması. Monarşiler monarkın ne kadar
+gerçek iktidar tuttuğuna göre ayrılır. Cumhuriyetler yürütme iktidarının nasıl
+oluştuğuna göre ayrılır.}
+\label{fig:tree}
+\end{figure}
+
+Monarşi, monarkın gerçek yönetim gücünü elinde tuttuğu ve seçilmiş bir denetimle
+karşılaşmadığı durumda mutlaktır. Anayasa iktidarı sınırladığında anayasaldır.
+Anayasal monarşiler içinde törensel durumları, monarkın sembolik kaldığı halleri,
+yarı anayasal durumlardan ayırırız; bu sonuncusunda monark hâlâ politikayı
+şekillendirir. Cumhuriyetler başkanlık, yarı başkanlık ve parlamenter biçimlere
+ayrılır; buna cumhuriyet adını taşıyan ama gerçek rekabet olmayan tek partili
+rejimler de eklenir. Diğer grupta teokrasi ile geçici veya askeri yönetimler vardır.
+Veri setimizde \nCountries{} ülkeden \nMonarchies{} tanesi bir tür monarşidir.
+
+\section{Materyal ve Yöntem}
+
+\subsection{Rejim sınıflandırması ve ülke örneklemi}
+Her ülke, Şekil~\ref{fig:tree}'de gösterilen ağaçtaki \nRegimeLeaves{} yaprak
+kategorisinden birine atandı. Atama, ISO 3166-1 alpha-3 kodlarına dayanan el ile
+hazırlanmış bir eşleme tablosuna dayanır. Wikipedia'nın yönetim sistemine göre ülke
+listesinden ve standart kaynaklardan yararlandık, sınır durumlarını elle kontrol
+ettik. Monarşiler monarkın ne kadar gerçek iktidar tuttuğuna göre ayrılır. Cumhuriyetler
+yürütme iktidarının nasıl kurulduğuna göre ayrılır. Küçük bir diğer grupta teokrasi
+ve geçici hükümetler yer alır.
+
+Örneklem, sınıflandırma için yeterli verisi olan \nCountries{} egemen ve kısmen
+tanınmış devleti kapsar. Bunların \nMonarchies{} tanesi monarşi, \nRepublics{} tanesi
+cumhuriyet, \nOther{} tanesi diğer gruptadır. En büyük yaprak kategorileri başkanlık
+cumhuriyetleri (\nPresidential{}), parlamenter cumhuriyetler (\nParliamentary{}) ve
+törensel anayasal monarşilerdir (\nCeremonialMonarchy{}). Geçiş halindeki veya
+statüsü tartışmalı ülkeler ISO eşleşmesi başarısız olduğunda dışlandı.
+
+\subsection{Veri kaynakları ve birleştirme}
+Demokrasi, özgürlük ve yaşam kalitesinin altı kamusal ölçütünü birleştirdik.
+Tablo~\ref{tab:sources} her birinin kaynağını ve ölçeğini listeler. Tablo~\ref{tab:coverage}
+hangi ülkede eksik olmayan değer bulunduğunu ve verilerin hangi yıllara ait
+olduğunu raporlar.
+
+\begin{table}[H]
+\centering
+\caption{Veri kaynakları.}
+\label{tab:sources}
+\begin{tabular}{lll}
+\toprule
+Gösterge & Kaynak & Ölçek \\
+\midrule
+Demokrasi Endeksi & Economist Intelligence Unit \cite{eiu2024} & 0--10 \\
+Özgürlük skoru & Freedom House \cite{freedomhouse2024} & 0--100 \\
+İnsani Gelişme Endeksi & UNDP \cite{undp2024} & 0--1 \\
+Mutluluk merdiveni & World Happiness Report \cite{whr2024} & yaklaşık 1,5--7,8 \\
+Kişi başı GSYİH (SAGP) & Dünya Bankası \cite{worldbank} & güncel uluslararası \$ \\
+Yaşam beklentisi & Dünya Bankası \cite{worldbank} & yıl \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Gösterge bazında veri kapsamı.}
+\label{tab:coverage}
+\input{tables_tr/coverage.tex}
+\end{table}
+
+Her tablo \texttt{data/raw/} altında virgülle ayrılmış dosya olarak saklandı. Ülke
+adları \texttt{pycountry} ve Güney Kore, Kongo DC, Esvatini gibi yaygın yazım
+farklılıkları için el ile hazırlanmış bir düzeltme listesiyle ISO3 kodlarına
+bağlandı. Dünya Bankası göstergeleri kamusal API üzerinden canlı çekildi. Diğer
+kaynaklar bir kez indirildi ve tam tekrarlanabilirlik için depoda tutuldu. Birleşik
+ana dosya \texttt{data/processed/master.csv} konumundadır.
+
+\subsection{Tanımlayıcı ve çıkarımsal istatistikler}
+Basit grup özetleriyle başladık. Her yönetim ailesi ve ağacın her yaprağı için ülke
+sayısını ve her ölçütteki ortalama puanı raporladık.
+
+Sonra grupların farklı olup olmadığını test ettik. Gruplar eşit büyüklükte değildir
+ve puanlar düzgün çan eğrisi dağılmaz; parametrik testler bu yüzden uygun olmazdı.
+Üç ailenin her gösterge için farklı olup olmadığını sormak için Kruskal-Wallis testi
+kullandık. Demokrasi Endeksi için bu test anlamlı çıktığında Holm-Bonferroni yöntemiyle
+düzeltilmiş ikili Mann-Whitney U testleri uyguladık. Demokrasi, özgürlük ve yaşam
+kalitesinin birlikte nasıl hareket ettiğini görmek için altı gösterge arasında
+Spearman sıra korelasyonlarını hesapladık.
+
+\subsection{Regresyon analizi}
+Bağımlı değişken Demokrasi Endeksi olan en küçük kareler regresyonu çalıştırdık.
+İlk model yalnızca yönetim ailesini kullandı; referans kategori cumhuriyetti. İkinci
+modele kişi başı GSYİH'nın (SAGP) on tabanı logaritmasını kontrol değişkeni olarak
+ekledik; zenginlik ile demokrasi arasındaki bağ log terimlerde daha düzdür
+\cite{lipset1959}. Her iki model de Demokrasi Endeksi ile GSYİH değerinin ikisinin de
+mevcut olduğu tam gözlemleri kullandı (\nOls{} ülke). Katsayıları, standart hataları,
+$p$ değerlerini ve $R^2$'yi raporladık.
+
+\subsection{Çok değişkenli ve makine öğrenmesi analizi}
+Çok değişkenli çalışmada yalnızca altı ölçünün de eksiksiz olduğu ülkeleri tuttuk
+(\nCompleteCase{} ülke). Analizden önce her gösterge sıfır ortalama ve bir birim
+varyansa standartlaştırıldı.
+
+İki bileşenli temel bileşenler analizi yaptık. TBA işaretleri keyfidir; okunabilirlik
+için yönelimi sabitledik: TB1 pozitif yön daha yüksek kalkınma ve gelire, TB2 pozitif
+yön daha yüksek demokrasi ve özgürlüğe işaret eder.
+
+$k = 3$ küme ve on rastgele başlangıçla k-means kümelemesi uyguladık. Ortaya çıkan
+kümeleri yönetim aileleriyle düzeltilmiş Rand indeksiyle karşılaştırdık; sıfır
+uyumsuzluk anlamına gelir.
+
+Her biri 400 ağaçlı ve beş katlı çapraz doğrulamalı iki rastgele orman modeli
+eğittik. Birincisi yaşam kalitesi göstergelerinden (İGE, mutluluk, yaşam beklentisi,
+log GSYİH) yönetim ailesini sınıflandırdı. İkincisi aynı sosyo-ekonomik girdilerden
+Demokrasi Endeksi'ni tahmin etti. Her iki model de çapraz doğrulamalı doğruluk veya
+$R^2$ ile değişken önem sıralamasını raporlar.
+
+\subsection{Yazılım ve tekrarlanabilirlik}
+Boru hattı Python 3.12 ile yazıldı. Veri işleme için \texttt{pandas} ve \texttt{numpy},
+istatistik için \texttt{scipy} ve \texttt{statsmodels}, makine öğrenmesi için
+\texttt{scikit-learn}, şekiller için \texttt{matplotlib} kullanıldı. Proje \texttt{uv}
+ile yönetilir ve \texttt{github.com/mujakayadan/monarchy-vs-democracy} adresinde
+yayımlanır.
+
+İş akışı numaralı betiklerle ilerler: ham veri çekme, ISO3 birleştirme, analiz, şekil
+üretme ve LaTeX tabloları. \texttt{uv run python scripts/03\_analyze.py} ile
+\texttt{scripts/05\_tables.py} arasındaki betikler bu makaledeki her sayıyı ve tabloyu
+yeniden üretir. PDF \texttt{pdflatex} ve \texttt{bibtex} ile derlenir.
+
+\section{Bulgular}
+
+\subsection{Monarşiler tek tip değildir}
+Tablo~\ref{tab:family} aile bazında ortalamaları gösterir. Tek grup olarak monarşiler
+Demokrasi Endeksi'nde \meanDemMonarchy{} puan alır; cumhuriyetler \meanDemRepublic{},
+diğer sistemler ise \meanDemOther{} ile çok geridedir. Yüzeysel bakıldığında monarşiler
+biraz daha demokratik görünür. Bu yorum bir tuzaktır.
+
+\begin{table}[H]
+\centering
+\caption{Yönetim ailesine göre ortalama puanlar.}
+\label{tab:family}
+\input{tables_tr/descriptives_family.tex}
+\end{table}
+
+Monarşileri ayırdığımızda tuzak açılır. Anayasal monarşiler Demokrasi Endeksi'nde
+ortalama \meanDemConstitutional{} puan alır. Mutlak monarşiler \meanDemAbsolute{}.
+Onluk bir ölçekte aynı aile içinde dört puanı aşan bir fark vardır. Monarşi ortalaması
+yüksek göründü çünkü dünyadaki monarşilerin çoğu anayasaldır.
+
+\subsection{Ayrıntılı sıralama}
+Tablo~\ref{tab:leaf} ağacın her yaprağını Demokrasi Endeksi'ne göre sıralar. Sıra
+anlamlıdır. Anayasal monarşiler önde, ardından parlamenter cumhuriyetler, sonra yarı
+başkanlık ve başkanlık cumhuriyetleri gelir. Mutlak monarşiler, tek partili rejimler,
+teokrasi ve geçici hükümetler dibindedir. Şekil~\ref{fig:leaf} aynı tabloyu her grubun
+dağılımıyla gösterir.
+
+\begin{table}[H]
+\centering
+\caption{Ortalama Demokrasi Endeksine göre sıralanmış rejim tipleri.}
+\label{tab:leaf}
+\input{tables_tr/descriptives_leaf.tex}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{democracy_by_leaf.pdf}
+\caption{Ayrıntılı rejim tipine göre Demokrasi Endeksi. Her nokta bir ülkedir. Renk
+aileyi gösterir. Anayasal monarşiler ile parlamenter cumhuriyetler zirveyi paylaşır.}
+\label{fig:leaf}
+\end{figure}
+
+Dikkat çeken bir ayrıntı vardır. Mutlak monarşiler demokrasi ve özgürlükte düşük
+puan alırken İnsani Gelişme Endeksi'nde yüksektir. Bunun nedeni petroldür. Körfez
+monarşileri zengindir ve hizmetleri iyidir, ama özgür değildir. Zenginlik ile siyasi
+özgürlük ayrılabilir.
+
+\subsection{Grup farkları gerçektir}
+Kruskal-Wallis testi, ailelerin her gösterge için farklı olduğunu çok küçük $p$
+değerleriyle doğrular (Tablo~\ref{tab:kruskal}). Farklar örnekleme tesadüfü değildir.
+
+\begin{table}[H]
+\centering
+\caption{Üç aile arasında Kruskal-Wallis testleri.}
+\label{tab:kruskal}
+\input{tables_tr/kruskal_family.tex}
+\end{table}
+
+\subsection{Zenginlik tacdan daha çok açıklar}
+Regresyon merkezi noktayı ortaya koyar. Tablo~\ref{tab:ols} Demokrasi Endeksi için
+bir model raporlar. Yalnızca yönetim ailesiyle model varyansın \olsRtwoFamily{} payını
+açıklar. Ulusal gelir eklenince bu \olsRtwoFamilyGdp{}'ye yükselir. Daha çarpıcı olan
+monarşi katsayısıdır. Gelir modele girdiğinde monarşi olmak cumhuriyete göre Demokrasi
+Endeksini neredeyse hiç oynatmaz ve etki istatistiksel olarak anlamlı değildir. Diğer
+sistemler hâlâ cumhuriyetlerin çok altındadır; daha zengin ülkeler belirgin biçimde
+daha yüksek puan alır.
+
+\begin{table}[H]
+\centering
+\caption{Demokrasi Endeksi regresyonu. Referans grup cumhuriyettir.}
+\label{tab:ols}
+\input{tables_tr/ols_coefficients.tex}
+\end{table}
+
+Monarşi ile cumhuriyet sorusu neredeyse yanlış sorudur. Özgür ülkeleri özgür olmayanlardan
+ayıran şey, iktidarın gerçek rekabetine açık olup olmaması ve ülkenin ne kadar zengin
+olduğudur.
+
+\subsection{İyi olan her şey birlikte hareket eder}
+Demokrasi, özgürlük ve yaşam kalitesi ölçütleri sıkı biçimde bağlıdır. Şekil~\ref{fig:corr}
+her yerde güçlü pozitif korelasyonlar gösterir. Birinde iyi puan alan ülkeler diğerlerinde
+de genelde iyidir.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{correlation_heatmap.pdf}
+\caption{Altı gösterge arasında Spearman korelasyonları. Her çift pozitif ilişkilidir;
+ölçek yaklaşık 0,5 ile 1 arasındadır. Daha parlak renkler daha güçlü bağları işaret eder.}
+\label{fig:corr}
+\end{figure}
+
+Temel bileşenler analizi aynı hikâyeyi tek sayıda anlatır. İlk bileşen tek başına
+varyansın yüzde \pcaVarOne{}'ini, ikincisi yüzde \pcaVarTwo{}'sini yakalar. Basit
+dille, özgür ve gelişmişten özgür olmayan ve daha az gelişmişe uzanan tek ana eksen
+vardır. Şekil~\ref{fig:pca} her ülkeyi bu haritaya yerleştirir ve aileye göre renklendirir.
+Zenginlik ile demokrasi arasındaki bağ Şekil~\ref{fig:gdp}'de de görülür.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{pca_scatter.pdf}
+\caption{Ülkelerin iki boyutlu özgürlük ve kalite uzayında konumu. Sol panel ülkeleri
+puanlarına göre yerleştirir; renk aileyi gösterir. Aileler fazlasıyla örtüşür, bu yüzden
+ayrı kümeler oluşmaz. Sağ panel her göstergenin yönünü gösterir. Demokrasi ve özgürlük
+dikey eksene, zenginlik, sağlık ve kalkınma yatay eksene yüklenir.}
+\label{fig:pca}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{gdp_vs_democracy.pdf}
+\caption{Zenginlik ve demokrasi. Daha zengin ülkeler genelde daha yüksek puan alır;
+aileler aralık boyunca karışıktır.}
+\label{fig:gdp}
+\end{figure}
+
+\subsection{Makine aileyi yaşam kalitesinden ayırabilir mi?}
+Pek iyi değil. k-means kümelemesi yönetim aileleriyle örtüşmez. Aile etiketlerine
+karşı uyum skoru yalnızca \kmeansAri{}'dir; sıfır uyumsuzluk demektir. Anayasal
+monarşiler ile güçlü cumhuriyetler haritanın aynı bölgesinde yaşar; hiçbir kümeleme
+onları ayıramaz.
+
+Rastgele orman, yaşam kalitesi göstergelerinden aileyi tahmin etmeye yönlendirildiğinde
+biraz daha iyi sonuç verir; doğruluk yaklaşık \rfFamilyAcc{}. Becerinin çoğu özgür
+olmayan sistemleri ayırt etmekten gelir; anayasal monarşileri özgür cumhuriyetlerden
+ayırmaktan değil. Demokrasi Endeksi'ni sosyo-ekonomik göstergelerden tahmin ettiğimizde
+rastgele orman çapraz doğrulamalı $R^2$ değeri \rfDemocracyRtwo{}'ye ulaşır. Yaşam
+kalitesi demokrasi hakkında gerçek sinyal taşır ama tek başına yeterli değildir.
+Şekil~\ref{fig:quality} aile bazında ortalama yaşam kalitesini gösterir.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{quality_bars.pdf}
+\caption{Aile bazında ortalama yaşam kalitesi. Monarşiler ile cumhuriyetler yakındır;
+diğer sistemler geridedir.}
+\label{fig:quality}
+\end{figure}
+
+\section{Tartışma}
+Veriden üç ders çıkar.
+
+Birinci ders: biçim tacdan daha önemlidir. Hükümdarı sınırlayan bir anayasa ve iktidar
+için gerçek bir yarış özgür bir ülkeyi tanımlar. Törensel bir monark buna engel olmaz.
+Mutlak bir monark olur. Aynı mantık, cumhuriyet adını taşısalar da tek partili rejimlerin
+neden bu kadar düşük puan aldığını açıklar \cite{linz2000}.
+
+İkinci ders: zenginlik ağır yük taşır. Daha zengin ülkeler genelde daha demokratiktir;
+bu, modernleşme üzerine uzun bir literatürle uyumludur \cite{lipset1959,acemoglu2012}.
+Gelir kurumların rolünü silmez, ama farkın büyük bir dilimini tek başına açıklar.
+
+Üçüncü ders: zenginlik ile özgürlük ayrılabilir. Körfez mutlak monarşileri en net
+örnektir. Petrol parasıyla güçlü insani kalkınma satın alırlar, ama siyasi yaşamı sıkı
+kontrol altında tutarlar \cite{menaldo2012}. Sağlık ve gelirde yüksek puan, özgürlükte
+yüksek puan vaat etmez.
+
+\section{Sınırlılıklar}
+Bu bir anlık görüntüdür, bir filmdir. Güncel değerler kullandık; zaman içindeki değişimi
+konuşamayız. Sınıflandırmamız sınırlarda yorum gerektirir; bazı ülkeler kategoriler
+arasında durur veya geçiş halindedir. Kullandığımız endeksler kendi varsayımlarını
+taşır ve kenarlarda ayrışabilir. Son olarak korelasyon nedensellik değildir. Zenginliğin
+demokrasiyle birlikte hareket etmesi hangisinin diğerini sürüklediğini kesinleştirmez.
+
+\section{Sonuç}
+Monarşi ile demokrasi sorusu yanlış soru çıkar. Veri dünyayı özgür cumhuriyetler ile
+özgür olmayan monarşiler diye ikiye ayırmaz. Dünyayı iktidarı yarışa açan sistemler ile
+kapatan sistemler diye ayırır; paranın da önemli olduğunu gösterir. Anayasal monarşiler
+zirvede özgür cumhuriyetlerle yan yanadır. Mutlak monarşiler dibinde tek partili
+rejimlerle yan yanadır. Mesele taç değildir. Etrafındaki kurallardır.
+
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\end{document}

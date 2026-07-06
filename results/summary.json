@@ -1,7 +1,18 @@
 {
   "n_countries": 200,
+  "n_complete_case": 141,
+  "n_ols": 163,
   "n_with_democracy_index": 166,
   "n_monarchies": 45,
+  "n_republics": 141,
+  "n_other": 14,
+  "n_regime_leaves": 9,
+  "n_democracy_index": 166,
+  "n_freedom_house": 195,
+  "n_hdi": 192,
+  "n_happiness": 146,
+  "n_gdp": 191,
+  "n_life_expectancy": 195,
   "family_counts": {
     "Republic": 141,
     "Monarchy": 45,
@@ -18,6 +29,9 @@
     "ONE": 7,
     "THEO": 1
   },
+  "n_presidential": 66,
+  "n_parliamentary": 49,
+  "n_ceremonial_monarchy": 31,
   "mean_democracy_by_family": {
     "Monarchy": 6.225,
     "Other": 1.926,
